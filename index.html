@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matthews Media Works | Executive Producer & Technical Architect</title>
+    
+    <!-- Google Fonts for High-End Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        gold: '#C5A059',
+                        dark: '#0a0a0a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles that are better handled in plain CSS */
+        body {
+            background-color: #0a0a0a;
+            color: #d4d4d8;
+        }
+        ::selection {
+            background-color: #C5A059;
+            color: black;
+        }
+        /* Hide scrollbar for cleaner look but keep functionality */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-gold selection:text-black">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent py-6">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#home" class="nav-link cursor-pointer flex flex-col group w-max">
+                <span class="font-serif text-2xl tracking-[0.2em] mr-[-0.2em] text-white uppercase group-hover:text-gold transition-colors duration-300">
+                    MATTHEWS
+                </span>
+                <span class="w-full flex justify-between text-[0.65rem] text-gold uppercase mt-1.5 font-semibold">
+                    <span>M</span><span>E</span><span>D</span><span>I</span><span>A</span>
+                    <span class="w-1.5"></span>
+                    <span>W</span><span>O</span><span>R</span><span>K</span><span>S</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex space-x-10">
+                <a href="#home" class="nav-link text-sm tracking-[0.15em] uppercase hover:text-gold transition-colors duration-300 relative group text-zinc-300">
+                    Home
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#expertise" class="nav-link text-sm tracking-[0.15em] uppercase hover:text-gold transition-colors duration-300 relative group text-zinc-300">
+                    Expertise
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#about" class="nav-link text-sm tracking-[0.15em] uppercase hover:text-gold transition-colors duration-300 relative group text-zinc-300">
+                    Producer & Architect
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#contact" class="nav-link text-sm tracking-[0.15em] uppercase hover:text-gold transition-colors duration-300 relative group text-zinc-300">
+                    Inquire
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-zinc-300 hover:text-gold transition-colors">
+                <i data-lucide="menu" id="icon-menu" class="w-7 h-7"></i>
+                <i data-lucide="x" id="icon-x" class="w-7 h-7 hidden"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-[#0a0a0a] border-t border-zinc-900 shadow-2xl py-6 flex-col items-center space-y-6 md:hidden">
+            <a href="#home" class="nav-link text-sm tracking-[0.2em] uppercase text-zinc-300 hover:text-gold transition-colors">Home</a>
+            <a href="#expertise" class="nav-link text-sm tracking-[0.2em] uppercase text-zinc-300 hover:text-gold transition-colors">Expertise</a>
+            <a href="#about" class="nav-link text-sm tracking-[0.2em] uppercase text-zinc-300 hover:text-gold transition-colors">Producer & Architect</a>
+            <a href="#contact" class="nav-link text-sm tracking-[0.2em] uppercase text-zinc-300 hover:text-gold transition-colors">Inquire</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Subtle background gradient giving a dark studio vibe -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/40 via-[#0a0a0a] to-[#0a0a0a] z-0"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center">
+            <p class="text-gold tracking-[0.3em] text-xs md:text-sm uppercase mb-6 drop-shadow-lg">
+                Executive Producer & Technical Architect
+            </p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-8 tracking-wide leading-tight">
+                Sound.<br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-[#E2C974] to-gold">
+                    Vision.
+                </span><br />
+                Precision.
+            </h1>
+            <p class="max-w-3xl text-zinc-400 text-lg md:text-xl font-light leading-relaxed mb-12">
+                Where world-class media production meets uncompromising technical excellence. From delivering the pristine, high-end sound of SSL, SPL, and McDSP APB for elite artists, to engineering robust, enterprise-grade IT networks and flawless AV environments.
+            </p>
+            <a href="#expertise" class="nav-link group flex items-center space-x-3 border border-gold/50 px-8 py-4 uppercase tracking-[0.2em] text-sm text-gold hover:bg-gold hover:text-black transition-all duration-500">
+                <span>Explore the Work</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Intro Philosophy -->
+    <section class="py-24 bg-[#0d0d0d] border-y border-zinc-900">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <p class="text-xl md:text-2xl font-serif leading-relaxed text-zinc-300">
+                "Whether you’re an artist seeking pristine mixes, a business looking for professional branding, or a filmmaker needing bespoke sound design, Matthews Media Works is your trusted partner. We bring your vision to life with cutting-edge technology and a meticulous eye for detail."
+            </p>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="mb-20">
+                <h2 class="text-xs tracking-[0.4em] text-gold uppercase mb-4">Areas of Practice</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-white">Our Expertise</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-20">
+                
+                <!-- Audio Production -->
+                <div class="group">
+                    <div class="flex items-center space-x-4 mb-6 border-b border-zinc-800 pb-4">
+                        <i data-lucide="volume-2" class="text-gold w-7 h-7"></i>
+                        <h4 class="text-2xl font-serif text-white tracking-wide">Audio Production</h4>
+                    </div>
+                    <ul class="space-y-4 text-zinc-400 font-light leading-relaxed">
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Professional recording, mixing, and mastering for music, film, and multimedia projects.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Immersive Dolby Atmos production for an unmatched audio experience.</li>
+                        <li class="flex items-start text-white font-normal"><span class="text-gold mr-3 mt-1">✦</span> Delivering the uncompromising analog and digital hybrid sound of SSL, SPL, and McDSP APB on elite mixes.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Audio restoration and mastering services to enhance dialogue clarity, reduce noise, and optimize sound.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Session musician services: acoustic/electric guitar, bass, piano, and synthesizers.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Live audio engineering expertise for FOH and BOH setups at events of all sizes.</li>
+                    </ul>
+                    <div class="mt-6 p-4 border border-gold/20 bg-gold/5 rounded-sm">
+                        <p class="text-sm text-zinc-300">
+                            <span class="text-gold font-semibold tracking-wider uppercase">Guitarists!</span> Want to have the best tone of your life? Check out <a href="#" class="text-white underline decoration-gold underline-offset-4 hover:text-gold transition-colors">Plantagenet Profiles</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tech Engineering -->
+                <div class="group">
+                    <div class="flex items-center space-x-4 mb-6 border-b border-zinc-800 pb-4">
+                        <i data-lucide="network" class="text-gold w-7 h-7"></i>
+                        <h4 class="text-2xl font-serif text-white tracking-wide">Tech Engineering Solutions</h4>
+                    </div>
+                    <ul class="space-y-4 text-zinc-400 font-light leading-relaxed">
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Build professional digital environments with Microsoft 365, including domain-specific email and collaboration tools.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Design responsive and visually compelling websites for businesses and creative professionals.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Configure and deploy network stacks, servers, virtualization environments, and IT endpoints.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Provide tailored hardware solutions for workstations, IT peripherals, and office technology setups.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Integrate AV and IT systems seamlessly for optimized performance in studios, venues, and offices.</li>
+                    </ul>
+                </div>
+
+                <!-- Visual Design -->
+                <div class="group">
+                    <div class="flex items-center space-x-4 mb-6 border-b border-zinc-800 pb-4">
+                        <i data-lucide="aperture" class="text-gold w-7 h-7"></i>
+                        <h4 class="text-2xl font-serif text-white tracking-wide">Visual Design</h4>
+                    </div>
+                    <ul class="space-y-4 text-zinc-400 font-light leading-relaxed">
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Graphic design crafted for brands, events, and promotional campaigns, offering polished and professional visuals.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Photography services, including headshots, event photography, and product shots, tailored to elevate your brand.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Full-service video production, from storyboarding and directing to editing, creating engaging visuals for any audience.</li>
+                    </ul>
+                </div>
+
+                <!-- Consulting -->
+                <div class="group">
+                    <div class="flex items-center space-x-4 mb-6 border-b border-zinc-800 pb-4">
+                        <i data-lucide="briefcase" class="text-gold w-7 h-7"></i>
+                        <h4 class="text-2xl font-serif text-white tracking-wide">Consulting Services</h4>
+                    </div>
+                    <ul class="space-y-4 text-zinc-400 font-light leading-relaxed">
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Help venues, churches, and businesses design and implement superior sound and visual systems.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Shape cohesive branding and storytelling strategies for multimedia campaigns and projects.</li>
+                        <li class="flex items-start"><span class="text-gold mr-3 mt-1">✦</span> Customize audiovisual solutions for concerts, conferences, and corporate events to ensure seamless delivery.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-[#0d0d0d] border-y border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <!-- Title / Name Area -->
+                <div class="lg:col-span-4 flex flex-col justify-start">
+                    <h2 class="text-xs tracking-[0.4em] text-gold uppercase mb-4">Producer & Architect</h2>
+                    <h3 class="text-5xl font-serif text-white mb-6">Christian<br />Matthews</h3>
+                    <div class="h-[1px] w-24 bg-gold mb-8"></div>
+                    
+                    <!-- Profile Image Placeholder -->
+                    <div class="relative w-full aspect-[4/5] mb-8 border border-gold/20 p-2 group hidden md:block">
+                        <div class="w-full h-full bg-zinc-900 overflow-hidden relative">
+                            <!-- Image tag pointing to profile.jpg -->
+                            <img src="profile.jpg" alt="Christian Matthews" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 relative z-10" onerror="this.style.opacity='0'">
+                            <!-- Fallback/Placeholder Text if image is missing -->
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-zinc-700 z-0">
+                                <i data-lucide="camera" class="w-8 h-8 mb-2 opacity-50"></i>
+                                <span class="text-xs tracking-widest uppercase">profile.jpg</span>
+                            </div>
+                        </div>
+                        <!-- Decorative corner accents -->
+                        <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-gold"></div>
+                        <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-gold"></div>
+                    </div>
+
+                    <p class="text-xl text-zinc-300 font-serif italic border-l-2 border-gold pl-5 py-2">
+                        "A steady hand at the helm, translating creative vision into flawless technical reality."
+                    </p>
+                </div>
+
+                <!-- Bio Content -->
+                <div class="lg:col-span-8 space-y-8 text-zinc-400 font-light leading-relaxed text-lg">
+                    
+                    <!-- Mobile Image Profile Placeholder (Shows only on small screens) -->
+                    <div class="relative w-full aspect-square mb-8 border border-gold/20 p-2 group md:hidden max-w-sm mx-auto">
+                        <div class="w-full h-full bg-zinc-900 overflow-hidden relative">
+                            <img src="profile.jpg" alt="Christian Matthews" class="w-full h-full object-cover grayscale transition-all duration-700 relative z-10" onerror="this.style.opacity='0'">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-zinc-700 z-0">
+                                <i data-lucide="camera" class="w-8 h-8 mb-2 opacity-50"></i>
+                                <span class="text-xs tracking-widest uppercase">profile.jpg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>
+                        <strong class="text-white font-normal text-xl">A trajectory defined by technical precision and elite execution.</strong><br>
+                        Founded by Christian Matthews, an Executive Producer and Technical Architect whose career bridges world-class media production with enterprise-scale technology leadership. 
+                    </p>
+                    <p>
+                        His ear was trained in the studio and battle-tested on the road. As a producer and Front of House (A1) engineer, Christian has mixed exclusive engagements for world-renowned artists including <strong class="text-white font-normal">Adele, Darius Rucker, and The Marshall Tucker Band</strong>. His hybrid production environment acts as a laboratory for precision, built around mastering-grade RME converters, <strong class="text-white font-normal">McDSP APB</strong> analog processing, and classic outboard gear from <strong class="text-white font-normal">SSL</strong> and <strong class="text-white font-normal">SPL</strong>. He brings an uncompromising standard of sonic excellence to every mix, master, and live production.
+                    </p>
+                    <p>
+                        Parallel to his audio career, Christian rapidly ascended through the corporate technology sector. Progressing from an intricate, hands-on engineer to a Technical Architect, Practice Manager, and ultimately a Technology Executive, he has overseen massive global network infrastructures and complex systems integrations. He brings the rigorous discipline of an enterprise architect to the creative space, ensuring every technical foundation is as robust as it is scalable.
+                    </p>
+                    <p>
+                        This rare synthesis of IT architecture and high-end audio engineering makes him uniquely equipped to handle high-stakes deployments. From directing technology for multi-million dollar corporate events and complex live streams, to managing VIP production environments alongside federal security agencies, Christian's expertise bridges the gap between art and infrastructure.
+                    </p>
+                    <p class="text-white text-xl font-serif mt-12 border-l-2 border-gold pl-6 py-2">
+                        Whether architecting a flawless, secure AV network or delivering an uncompromising 64-channel live mix, Matthews Media Works provides the technical foundation for extraordinary creative outcomes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-xs tracking-[0.4em] text-gold uppercase mb-4">Inquire</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-white mb-6">Let's Collaborate</h3>
+                <p class="text-zinc-400 font-light max-w-2xl mx-auto">
+                    Ready to elevate your project? Whether you're ready to start, have questions about our services, or want to explore how we can collaborate, Matthews Media Works is here to help.
+                </p>
+            </div>
+
+            <form id="contactForm" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="name"
+                            name="name"
+                            required
+                            class="w-full bg-transparent border-b border-zinc-700 py-3 text-white focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
+                            placeholder="Name"
+                        />
+                        <label for="name" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-placeholder-shown:text-zinc-500 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold cursor-text">Name</label>
+                    </div>
+                    <div class="relative">
+                        <input 
+                            type="email" 
+                            id="email"
+                            name="email"
+                            required
+                            class="w-full bg-transparent border-b border-zinc-700 py-3 text-white focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
+                            placeholder="Email"
+                        />
+                        <label for="email" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-placeholder-shown:text-zinc-500 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold cursor-text">Email</label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative">
+                        <input 
+                            type="tel" 
+                            id="phone"
+                            name="phone"
+                            class="w-full bg-transparent border-b border-zinc-700 py-3 text-white focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
+                            placeholder="Phone Number (optional)"
+                        />
+                        <label for="phone" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-placeholder-shown:text-zinc-500 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold cursor-text">Phone Number (optional)</label>
+                    </div>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="subject"
+                            name="subject"
+                            class="w-full bg-transparent border-b border-zinc-700 py-3 text-white focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
+                            placeholder="Subject"
+                        />
+                        <label for="subject" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-placeholder-shown:text-zinc-500 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold cursor-text">Subject</label>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <textarea 
+                        id="message"
+                        name="message"
+                        rows="4"
+                        required
+                        class="w-full bg-transparent border-b border-zinc-700 py-3 text-white focus:outline-none focus:border-gold transition-colors peer placeholder-transparent resize-none"
+                        placeholder="Message"
+                    ></textarea>
+                    <label for="message" class="absolute left-0 -top-3.5 text-xs text-zinc-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-placeholder-shown:text-zinc-500 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold cursor-text">Project Details / Message</label>
+                </div>
+
+                <div class="text-center pt-8">
+                    <button 
+                        type="submit"
+                        id="submitBtn"
+                        class="bg-transparent border border-gold text-gold hover:bg-gold hover:text-black transition-all duration-300 px-12 py-4 uppercase tracking-[0.2em] text-sm font-semibold"
+                    >
+                        Submit Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex flex-wrap justify-center items-center gap-4 text-xs tracking-[0.2em] text-gold uppercase mb-8">
+                <span>Production</span>
+                <span class="text-zinc-700">|</span>
+                <span>Engineering</span>
+                <span class="text-zinc-700">|</span>
+                <span>Instrumentation</span>
+                <span class="text-zinc-700">|</span>
+                <span>Creative</span>
+                <span class="text-zinc-700">|</span>
+                <span>Consulting</span>
+            </div>
+            <p class="text-zinc-600 text-xs font-light" id="copyright">
+                &copy; 2024 Matthews Media Works. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Dynamically set current year in footer
+        document.getElementById('copyright').innerHTML = `&copy; ${new Date().getFullYear()} Matthews Media Works. All Rights Reserved.`;
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/90', 'backdrop-blur-md', 'shadow-2xl', 'shadow-black', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-black/90', 'backdrop-blur-md', 'shadow-2xl', 'shadow-black', 'py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconX = document.getElementById('icon-x');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            iconMenu.classList.toggle('hidden');
+            iconX.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling and closing mobile menu on click
+        document.querySelectorAll('a.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                
+                // Only process hash links
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+
+                    // Close mobile menu if it's open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                        iconMenu.classList.remove('hidden');
+                        iconX.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Form Submission Logic (Obfuscated Email via FormSubmit AJAX)
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Obfuscated email to prevent bot scraping
+                const user = 'christianmatthews';
+                const domain = 'outlook.com';
+                const endpoint = `https://formsubmit.co/ajax/${user}@${domain}`;
+                
+                const formData = new FormData(contactForm);
+                
+                // Preloaded subject/header for your inbox
+                formData.append('_subject', 'New Inquiry from Matthews Media Works Website');
+                
+                // Disable captcha for a seamless on-page experience
+                formData.append('_captcha', 'false');
+                
+                // UX: Show sending state
+                const originalBtnText = submitBtn.innerText;
+                submitBtn.innerText = 'SENDING...';
+                submitBtn.disabled = true;
+
+                fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if(data.success) {
+                        submitBtn.innerText = 'MESSAGE SENT';
+                        submitBtn.classList.add('bg-gold', 'text-black');
+                        contactForm.reset();
+                        
+                        // Reset button after 5 seconds
+                        setTimeout(() => {
+                            submitBtn.innerText = originalBtnText;
+                            submitBtn.classList.remove('bg-gold', 'text-black');
+                            submitBtn.disabled = false;
+                        }, 5000);
+                    } else {
+                        submitBtn.innerText = 'ERROR. TRY AGAIN.';
+                        submitBtn.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    submitBtn.innerText = 'ERROR. TRY AGAIN.';
+                    submitBtn.disabled = false;
+                });
+            });
+        }
+    </script>
+</body>
+</html>
